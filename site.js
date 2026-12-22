@@ -667,6 +667,18 @@ function renderNews(targetId){
 }
 
 /* ---------------- "+" izbornik ---------------- */
+function hideCurrentPageLink(){
+  const links = document.getElementById("pp-links");
+  if(!links) return;
+  let page = location.pathname.split("/").pop() || "index.html";
+  if(page === "izdvojeno.html"){
+    page = new URLSearchParams(location.search).get("from") === "objekti" ? "objects.html" : "projects.html";
+  }
+  links.querySelectorAll("a").forEach(a => {
+    if(a.getAttribute("href") === page) a.remove();
+  });
+}
+
 function initPlusToggle(){
   const plus = document.getElementById("pp-plus");
   const links = document.getElementById("pp-links");
@@ -772,6 +784,7 @@ function renderAll(){
 
 document.addEventListener("DOMContentLoaded", () => {
   initLangSwitch();
+  hideCurrentPageLink();
   initPlusToggle();
   renderAll();
   initProjectSlideshow();
