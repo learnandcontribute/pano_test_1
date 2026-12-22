@@ -235,8 +235,6 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 @media(max-width:520px){
   .pgrid,.info-hero,.team-list{grid-template-columns:1fr}
   .bar{flex-wrap:wrap}
-  .pp-links.open{max-width:200px}
-  .pp-links{gap:14px}
 }
 
 /* respect reduced motion */
@@ -274,3 +272,22 @@ h1.disp{
 .slideshow .stage img{object-fit:contain}
 
 .opis-naslov{font-family:var(--font-projects);font-size:20px;font-weight:600;margin:0 0 12px;color:var(--ink)}
+
+/* ---- uski ekrani: + izbornik se otvara u redu ispod naslova, preko cijele širine ---- */
+@media(max-width:760px){
+  .pp-head{position:relative}
+  .pp-title{white-space:normal; flex:1; min-width:0; overflow-wrap:anywhere}
+  .pp-right{flex:none}
+  .pp-links{
+    position:absolute; left:0; right:0; top:100%; z-index:20;
+    flex-wrap:wrap; gap:10px 22px;
+    max-width:none; max-height:0; padding:0;
+    background:var(--paper);
+    transition:max-height .35s ease, opacity .3s ease, padding .35s ease;
+  }
+  .pp-links.open{
+    max-width:none; max-height:160px; padding:14px 0 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .pp-links a{font-size:15px}
+}
